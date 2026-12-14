@@ -3,13 +3,13 @@ import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore, initializeFirestore, type Firestore } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyCBuVHisbi_AK_pCy0FlO2sYNR1qEcwaZU',
-  authDomain: 'project-d5abc9e6-b949-45f2-907.firebaseapp.com',
-  projectId: 'project-d5abc9e6-b949-45f2-907',
-  storageBucket: 'project-d5abc9e6-b949-45f2-907.firebasestorage.app',
-  messagingSenderId: '978206074656',
-  appId: '1:978206074656:web:ba4eb5aebb4dbe5f0d5945',
-  measurementId: 'G-K2BZ6VSY3X',
+  apiKey: 'AIzaSyBG8eOZGvOhcI76uQ7_qiRTpjqYEUpX3NE',
+  authDomain: 'tareas-isabel.firebaseapp.com',
+  projectId: 'tareas-isabel',
+  storageBucket: 'tareas-isabel.firebasestorage.app',
+  messagingSenderId: '690645319580',
+  appId: '1:690645319580:web:6edda529744b20e1c1d259',
+  measurementId: 'G-Q25FGLJ2PG',
 };
 
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
@@ -26,7 +26,7 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const BOOTSTRAP_ADMIN_EMAIL = 'babeltranavila@gmail.com';
+export const BOOTSTRAP_ADMIN_EMAIL = 'CORREO_DE_ISABEL@gmail.com';
 
 export enum OperationType {
   CREATE = 'create',
