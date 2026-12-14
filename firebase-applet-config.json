@@ -1,12 +1,12 @@
 {
-  "projectId": "gen-lang-client-0520669022",
-  "appId": "1:929775612037:web:9fdd809d721248115a79ec",
-  "apiKey": "AIzaSyDGyvcMpk2jpXSgUvoK1xJ3W0xSL2hDGsI",
-  "authDomain": "gen-lang-client-0520669022.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-537d59fd-baf8-4529-a547-fd0a35b51849",
-  "storageBucket": "gen-lang-client-0520669022.firebasestorage.app",
-  "messagingSenderId": "929775612037",
-  "measurementId": "",
-  "oAuthClientId": "929775612037-4g92h7ip603j9sh3d846o5vkrmrdt6g1.apps.googleusercontent.com",
+  "projectId": "tareas-isabel",
+  "appId": "1:690645319580:web:6edda529744b20e1c1d259",
+  "apiKey": "AIzaSyBG8eOZGvOhcI76uQ7_qiRTpjqYEUpX3NE",
+  "authDomain": "tareas-isabel.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "tareas-isabel.firebasestorage.app",
+  "messagingSenderId": "690645319580",
+  "measurementId": "G-Q25FGLJ2PG",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
