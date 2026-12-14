@@ -41,10 +41,15 @@ import type {
   Trimester,
 } from '../types';
 
-const LOCAL_STORAGE_KEY = 'registro_tareas_4b_cache_v1';
-const LOCAL_PIN_HASH_KEY = 'registro_tareas_4b_pinhash_v1';
+const LOCAL_STORAGE_KEY = 'registro_tareas_isabel_cache_v1';
+const LOCAL_PIN_HASH_KEY = 'registro_tareas_isabel_pinhash_v1';
 const DATE_REGEX = /^(|[0-9]{4}-[0-9]{2}-[0-9]{2})$/;
 const ID_REGEX = /^[a-zA-Z0-9_-]{1,128}$/;
+
+const ALLOWED_ADMIN_EMAILS = [
+  'babeltranavila@gmail.com',
+  BOOTSTRAP_ADMIN_EMAIL,
+].map((e) => e.trim().toLowerCase());
 
 export interface LocalCacheState {
   settings: PublicSettings;
@@ -270,8 +275,8 @@ export function formatCloudErrorMessage(error: unknown): string {
 
 export async function checkCurrentUserIsAdmin(): Promise<boolean> {
   const user = auth.currentUser;
-  if (!user || !user.emailVerified) return false;
-  if (user.email?.toLowerCase() === BOOTSTRAP_ADMIN_EMAIL.toLowerCase()) return true;
+  if (!user || !user.email) return false;
+  if (ALLOWED_ADMIN_EMAILS.includes(user.email.trim().toLowerCase())) return true;
   try {
     const snap = await getDoc(doc(db, 'admins', user.uid));
     return snap.exists() && snap.data()?.role === 'admin';
@@ -413,11 +418,6 @@ async function commitInChunks(ops: BatchOp[], chunkSize: number = 400): Promise<
   }
 }
 
-/**
- * Guarded one-time bootstrap: uploads the preloaded students, tasks, and settings
- * to Firestore when an authenticated teacher connects for the first time.
- * Returns { ready, freshlySeeded } so callers don't trigger a redundant second full sync.
- */
 export async function bootstrapCloudIfEmpty(
   settings: PublicSettings,
   students: Student[],
@@ -713,7 +713,6 @@ export async function syncFullStateToCloud(
   if (!isAdmin) return;
 
   try {
-    // Read actual live documents from Firestore so create vs update never violates immutable createdAt rules
     const [existingStudentsSnap, existingTasksSnap] = await Promise.all([
       getDocs(query(collection(db, 'students'), where('listNumber', '>=', 1), limit(200))),
       getDocs(query(collection(db, 'tasks'), where('trimester', 'in', TRIMESTERS), limit(500))),
@@ -726,7 +725,6 @@ export async function syncFullStateToCloud(
 
     const existingTaskSet = new Set<string>(existingTasksSnap.docs.map((d) => d.id));
 
-    // Step 1: If any student docId exists with a mismatched immutable `id`, delete it first before recreating
     const preDeleteOps: BatchOp[] = [];
     for (const st of students.slice(0, 200)) {
       const docId = sanitizeId(st.docId || `s_${st.id}`, 's');
