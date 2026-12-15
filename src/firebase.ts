@@ -26,7 +26,7 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const BOOTSTRAP_ADMIN_EMAIL = 'CORREO_DE_ISABEL@gmail.com';
+export const BOOTSTRAP_ADMIN_EMAIL = 'Isabella.gonzalez.koyoc@gmail.com';
 
 export enum OperationType {
   CREATE = 'create',
